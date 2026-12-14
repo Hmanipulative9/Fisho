@@ -5,7 +5,8 @@ import { supabase, isMockMode } from '@/lib/supabase';
 import { LogOut, CheckCircle, Save, Settings, Shield, Truck, AlertTriangle } from 'lucide-react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { getSiteSettings, saveSiteSettings, SiteSettings, toBanglaDigits } from '@/lib/utils';
+import { getSiteSettings, saveSiteSettings, SiteSettings, toBanglaDigits, BRAND_NAME, DEMO_CONTACT, STORAGE_KEYS } from '@/lib/utils';
+import BrandLogo from '@/components/BrandLogo';
 
 export default function AdminSettingsPage() {
   const [settings, setSettings] = useState<SiteSettings | null>(null);
@@ -25,7 +26,7 @@ export default function AdminSettingsPage() {
 
   useEffect(() => {
     // Auth route check
-    const session = localStorage.getItem('protin_lovers_admin_session');
+    const session = localStorage.getItem(STORAGE_KEYS.adminSession);
     if (!session) {
       router.push('/admin/login');
       return;
@@ -48,7 +49,7 @@ export default function AdminSettingsPage() {
   async function fetchNewOrdersCount() {
     try {
       if (isMockMode) {
-        const stored = localStorage.getItem('protin_lovers_local_orders');
+        const stored = localStorage.getItem(STORAGE_KEYS.localOrders);
         if (stored) {
           const list = JSON.parse(stored);
           setNewOrdersCount(list.filter((o: any) => o.status === 'New').length);
@@ -95,7 +96,7 @@ export default function AdminSettingsPage() {
 
   const handleSignOut = async () => {
     await supabase.auth.signOut();
-    localStorage.removeItem('protin_lovers_admin_session');
+    localStorage.removeItem(STORAGE_KEYS.adminSession);
     router.push('/admin/login');
   };
 
@@ -119,10 +120,8 @@ export default function AdminSettingsPage() {
       {/* Header */}
       <header className="header">
         <div className="container flex-between">
-          <Link href="/" className="logo" style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-            <img src="/logo.png" alt="Protin Lovers Logo" style={{ height: '42px', width: 'auto', borderRadius: '4px', backgroundColor: 'white', padding: '2px' }} />
-            <span style={{ fontSize: '20px', fontWeight: 800 }}>প্রোটিন লাভার্স</span>
-            <span style={{ fontSize: '12px', verticalAlign: 'middle', backgroundColor: 'var(--primary-glow)', color: 'var(--primary-color)', padding: '2px 8px', borderRadius: '4px', marginLeft: '6px' }}>অ্যাডমিন</span>
+          <Link href="/" className="logo">
+            <BrandLogo size={42} showAdminBadge />
           </Link>
           
           <nav className="flex-center" style={{ gap: '20px' }}>
@@ -176,7 +175,7 @@ export default function AdminSettingsPage() {
                 <input
                   type="url"
                   className="form-control"
-                  placeholder="https://facebook.com/yourpage"
+                  placeholder={DEMO_CONTACT.facebookUrl}
                   value={facebookUrl}
                   onChange={(e) => setFacebookUrl(e.target.value)}
                   required
@@ -188,7 +187,7 @@ export default function AdminSettingsPage() {
                 <input
                   type="text"
                   className="form-control"
-                  placeholder="https://wa.me/+8801881305361"
+                  placeholder={DEMO_CONTACT.whatsappUrl}
                   value={whatsappUrl}
                   onChange={(e) => setWhatsappUrl(e.target.value)}
                   required
@@ -200,7 +199,7 @@ export default function AdminSettingsPage() {
                 <input
                   type="email"
                   className="form-control"
-                  placeholder="hhasnayen@gmail.com"
+                  placeholder={DEMO_CONTACT.emailAddress}
                   value={emailAddress}
                   onChange={(e) => setEmailAddress(e.target.value)}
                   required
@@ -283,7 +282,7 @@ export default function AdminSettingsPage() {
                 <input
                   type="text"
                   className="form-control"
-                  placeholder="admin@protinlovers.com"
+                  placeholder="admin@fisho.demo"
                   value={adminEmail}
                   onChange={(e) => setAdminEmail(e.target.value)}
                   required
@@ -328,7 +327,7 @@ export default function AdminSettingsPage() {
       {/* Footer */}
       <footer className="footer">
         <div className="container">
-          <p>© {new Date().getFullYear()} প্রোটিন লাভার্স - সকল স্বত্ব সংরক্ষিত।</p>
+          <p>© {new Date().getFullYear()} {BRAND_NAME} - সকল স্বত্ব সংরক্ষিত।</p>
         </div>
       </footer>
 

@@ -2,7 +2,8 @@
 
 import React, { useState } from 'react';
 import { supabase, isMockMode } from '@/lib/supabase';
-import { toBanglaDigits, toEnglishDigits } from '@/lib/utils';
+import { toBanglaDigits, toEnglishDigits, BRAND_NAME, STORAGE_KEYS } from '@/lib/utils';
+import BrandLogo from '@/components/BrandLogo';
 import { ArrowLeft, Camera, Loader2, Trash } from 'lucide-react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
@@ -330,9 +331,9 @@ export default function AddFishPage() {
 
       // Save to localStorage fallback
       try {
-        const stored = localStorage.getItem('protin_lovers_local_fish');
+        const stored = localStorage.getItem(STORAGE_KEYS.localFish);
         const list = stored ? JSON.parse(stored) : [];
-        localStorage.setItem('protin_lovers_local_fish', JSON.stringify([newFish, ...list]));
+        localStorage.setItem(STORAGE_KEYS.localFish, JSON.stringify([newFish, ...list]));
       } catch (e) {
         console.error('Failed to save to localStorage:', e);
       }
@@ -374,8 +375,7 @@ export default function AddFishPage() {
       <header className="header">
         <div className="container flex-between">
           <Link href="/admin/fish" className="logo">
-            <span>প্রোটিন লাভার্স</span>
-            <span style={{ fontSize: '12px', backgroundColor: 'var(--primary-glow)', color: 'var(--primary-color)', padding: '2px 8px', borderRadius: '4px', marginLeft: '6px' }}>অ্যাডমিন</span>
+            <BrandLogo size={42} showAdminBadge />
           </Link>
           
           <Link href="/admin/fish" className="btn btn-secondary btn-sm" style={{ gap: '4px' }}>
@@ -577,7 +577,7 @@ export default function AddFishPage() {
       {/* Footer */}
       <footer className="footer">
         <div className="container">
-          <p>© {new Date().getFullYear()} প্রোটিন লাভার্স - সকল স্বত্ব সংরক্ষিত।</p>
+          <p>© {new Date().getFullYear()} {BRAND_NAME} - সকল স্বত্ব সংরক্ষিত।</p>
         </div>
       </footer>
 

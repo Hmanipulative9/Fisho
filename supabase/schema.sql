@@ -1,4 +1,4 @@
--- Protin Lovers Database Schema
+-- Fisho Database Schema
 
 -- 1. Create fish table
 CREATE TABLE IF NOT EXISTS public.fish (

@@ -4,6 +4,8 @@ import React, { Suspense } from 'react';
 import { useSearchParams } from 'next/navigation';
 import { CheckCircle, Home } from 'lucide-react';
 import Link from 'next/link';
+import BrandLogo from '@/components/BrandLogo';
+import { BRAND_NAME } from '@/lib/utils';
 
 function OrderConfirmedContent() {
   const searchParams = useSearchParams();
@@ -14,9 +16,8 @@ function OrderConfirmedContent() {
       {/* Header */}
       <header className="header">
         <div className="container flex-between">
-          <Link href="/" className="logo" style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-            <img src="/logo.png" alt="Protin Lovers Logo" style={{ height: '42px', width: 'auto', borderRadius: '4px', backgroundColor: 'white', padding: '2px' }} />
-            <span style={{ fontSize: '20px', fontWeight: 800 }}>প্রোটিন লাভার্স</span>
+          <Link href="/" className="logo">
+            <BrandLogo size={42} />
           </Link>
         </div>
       </header>
@@ -72,7 +73,7 @@ function OrderConfirmedContent() {
       {/* Footer */}
       <footer className="footer">
         <div className="container">
-          <p>© {new Date().getFullYear()} প্রোটিন লাভার্স - সকল স্বত্ব সংরক্ষিত।</p>
+          <p>© {new Date().getFullYear()} {BRAND_NAME} - সকল স্বত্ব সংরক্ষিত।</p>
         </div>
       </footer>
     </div>

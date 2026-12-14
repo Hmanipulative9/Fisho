@@ -1,6 +1,7 @@
 'use client';
 
 import React, { createContext, useContext, useState, useEffect } from 'react';
+import { STORAGE_KEYS } from '@/lib/utils';
 
 export interface CartItem {
   id: string;
@@ -30,7 +31,7 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
   // Load cart from localStorage on mount
   useEffect(() => {
     try {
-      const storedCart = localStorage.getItem('protin_lovers_cart');
+      const storedCart = localStorage.getItem(STORAGE_KEYS.cart);
       if (storedCart) {
         setCart(JSON.parse(storedCart));
       }
@@ -44,7 +45,7 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     if (!isInitialized) return;
     try {
-      localStorage.setItem('protin_lovers_cart', JSON.stringify(cart));
+      localStorage.setItem(STORAGE_KEYS.cart, JSON.stringify(cart));
     } catch (error) {
       console.error('Failed to save cart to localStorage:', error);
     }

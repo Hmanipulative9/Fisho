@@ -1,6 +1,6 @@
-# QA Test Plan & AI Code Audit — Protein Lovers
+# QA Test Plan & AI Code Audit — Fisho
 
-This document captures the manual QA verification matrix and edge-case audit for **Protein Lovers**, focusing on functional flows, API contracts, auth boundaries, and common AI-generated code risks.
+This document captures the manual QA verification matrix and edge-case audit for **Fisho**, focusing on functional flows, API contracts, auth boundaries, and common AI-generated code risks.
 
 ---
 
@@ -31,7 +31,7 @@ This document captures the manual QA verification matrix and edge-case audit for
 | :--- | :--- | :--- | :--- |
 | PL-AUD-01 | `src/app/api/orders/route.ts` | `totalPrice` is read directly from the client JSON payload instead of being recomputed from authoritative `fish` prices in Supabase. | Look up `fish.price` server-side by `item.id` and compute `totalPrice` on the server. |
 | PL-AUD-02 | `src/app/api/orders/route.ts` | Generic `catch` block returns HTTP `200` with `{ success: true, isMock: true }` on any internal error, which can mask real production DB failures. | Restrict mock fallback strictly to explicit `isMockMode` configuration and return HTTP `500` on real DB errors. |
-| PL-AUD-03 | `src/app/admin/login/page.tsx` | Supports a `localStorage` demo flag (`protin_lovers_admin_session`) alongside Supabase Auth. | Gate demo credentials behind a development/demo env flag so production builds rely solely on Supabase Auth + RLS. |
+| PL-AUD-03 | `src/app/admin/login/page.tsx` | Supports a `localStorage` demo flag (`fisho_admin_session`) alongside Supabase Auth. | Gate demo credentials behind a development/demo env flag so production builds rely solely on Supabase Auth + RLS. |
 
 ---
 

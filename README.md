@@ -1,4 +1,4 @@
-# Protein Lovers (প্রোটিন লাভার্স)
+# Fisho (ফিশো)
 
 An AI-assisted full-stack seafood e-commerce web application built with **Next.js 16 (App Router)**, **TypeScript**, **Supabase**, and **Nodemailer**.
 

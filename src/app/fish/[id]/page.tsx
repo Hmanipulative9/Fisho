@@ -7,7 +7,8 @@ import { ShoppingCart, ChevronLeft, Check, ShoppingBag, Plus, Minus, CreditCard,
 import Link from 'next/link';
 import Image from 'next/image';
 import { useRouter } from 'next/navigation';
-import { toBanglaDigits } from '@/lib/utils';
+import { toBanglaDigits, BRAND_NAME, DEMO_CONTACT, STORAGE_KEYS } from '@/lib/utils';
+import BrandLogo from '@/components/BrandLogo';
 
 interface FishItem {
   id: string;
@@ -79,7 +80,7 @@ export default function FishDetailsPage({ params }: PageProps) {
         let allFish: FishItem[] = [];
 
         if (isMock) {
-          const stored = localStorage.getItem('protin_lovers_local_fish');
+          const stored = localStorage.getItem(STORAGE_KEYS.localFish);
           allFish = stored ? JSON.parse(stored) : LOCAL_FALLBACK_PRODUCTS;
           const mockItem = allFish.find((f: any) => f.id === id);
           if (mockItem) {
@@ -118,7 +119,7 @@ export default function FishDetailsPage({ params }: PageProps) {
 
       } catch (err) {
         console.warn('Failed to load details, using mock fallback.', err);
-        const stored = localStorage.getItem('protin_lovers_local_fish');
+        const stored = localStorage.getItem(STORAGE_KEYS.localFish);
         const list = stored ? JSON.parse(stored) : LOCAL_FALLBACK_PRODUCTS;
         const fallback = list.find((f: any) => f.id === id) || list[0];
         setFish(fallback);
@@ -201,9 +202,8 @@ export default function FishDetailsPage({ params }: PageProps) {
       {/* Header */}
       <header className="header">
         <div className="container flex-between">
-          <Link href="/" className="logo" style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-            <img src="/logo.png" alt="Protin Lovers Logo" style={{ height: '42px', width: 'auto', borderRadius: '4px', backgroundColor: 'white', padding: '2px' }} />
-            <span style={{ fontSize: '20px', fontWeight: 800 }}>প্রোটিন লাভার্স</span>
+          <Link href="/" className="logo">
+            <BrandLogo size={42} />
           </Link>
 
           <div className="flex-center" style={{ gap: '16px' }}>
@@ -346,7 +346,7 @@ export default function FishDetailsPage({ params }: PageProps) {
                   </div>
                   <div style={{ fontSize: '13px', color: 'var(--text-muted)', display: 'flex', alignItems: 'center', gap: '6px', justifyContent: 'center', marginTop: '10px' }}>
                     <span>📞</span>
-                    <span>অর্ডার করতে সমস্যা হলে কল করুন: <a href="tel:+8801881305361" style={{ color: 'var(--primary-color)', fontWeight: 600, textDecoration: 'underline' }}>+8801881305361</a></span>
+                    <span>অর্ডার করতে সমস্যা হলে কল করুন: <a href={DEMO_CONTACT.phoneHref} style={{ color: 'var(--primary-color)', fontWeight: 600, textDecoration: 'underline' }}>{DEMO_CONTACT.phoneDisplay}</a></span>
                   </div>
                 </>
               ) : (
@@ -460,7 +460,7 @@ export default function FishDetailsPage({ params }: PageProps) {
       {/* Footer */}
       <footer className="footer">
         <div className="container">
-          <p>© {new Date().getFullYear()} প্রোটিন লাভার্স - সকল স্বত্ব সংরক্ষিত।</p>
+          <p>© {new Date().getFullYear()} {BRAND_NAME} - সকল স্বত্ব সংরক্ষিত।</p>
         </div>
       </footer>
     </div>

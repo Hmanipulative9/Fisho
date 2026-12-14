@@ -2,8 +2,10 @@ import { NextResponse } from 'next/server';
 import { supabase } from '@/lib/supabase';
 import nodemailer from 'nodemailer';
 
+import { BRAND_NAME, DEMO_CONTACT } from '@/lib/utils';
+
 async function sendNewOrderEmail(order: { customerName: string; customerPhone: string; address: string }, items: any[], totalPrice: number) {
-  const recipient = 'hhasnayen@gmail.com';
+  const recipient = process.env.ADMIN_NOTIFY_EMAIL || DEMO_CONTACT.orderNotifyEmail;
   
   const smtpUser = process.env.SMTP_USER;
   const smtpPass = process.env.SMTP_PASS;
@@ -39,9 +41,9 @@ async function sendNewOrderEmail(order: { customerName: string; customerPhone: s
 
   const emailHtml = `
     <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 20px; border: 1px solid #eee; border-radius: 8px; background-color: #ffffff;">
-      <h2 style="color: #0d9488; text-align: center; border-bottom: 2px solid #0d9488; padding-bottom: 10px;">🐟 প্রোটিন লাভার্স - নতুন অর্ডার 🐟</h2>
+      <h2 style="color: #0d9488; text-align: center; border-bottom: 2px solid #0d9488; padding-bottom: 10px;">🐟 ${BRAND_NAME} - নতুন অর্ডার 🐟</h2>
       <p style="font-size: 16px;">হ্যালো অ্যাডমিন,</p>
-      <p style="font-size: 16px;">আপনার প্রোটিন লাভার্স স্টোরে একটি নতুন অর্ডার এসেছে। নিচে বিস্তারিত তথ্য দেওয়া হলো:</p>
+      <p style="font-size: 16px;">আপনার ${BRAND_NAME} স্টোরে একটি নতুন অর্ডার এসেছে। নিচে বিস্তারিত তথ্য দেওয়া হলো:</p>
       
       <h3 style="color: #333; margin-top: 20px; border-bottom: 1px solid #eee; padding-bottom: 5px;">👤 ক্রেতার তথ্য</h3>
       <table style="width: 100%; border-collapse: collapse; margin-bottom: 20px;">
@@ -81,19 +83,19 @@ async function sendNewOrderEmail(order: { customerName: string; customerPhone: s
       </table>
 
       <p style="margin-top: 30px; font-size: 14px; color: #666; text-align: center; border-top: 1px solid #eee; padding-top: 15px;">
-        ধন্যবাদ,<br><strong>প্রোটিন লাভার্স ই-কমার্স প্ল্যাটফর্ম</strong>
+        ধন্যবাদ,<br><strong>${BRAND_NAME} ই-কমার্স প্ল্যাটফর্ম</strong>
       </p>
     </div>
   `;
 
   try {
     await transporter.sendMail({
-      from: `"প্রোটিন লাভার্স নোটিফিকেশন" <${smtpUser}>`,
+      from: `"${BRAND_NAME} নোটিফিকেশন" <${smtpUser}>`,
       to: recipient,
       subject: `🐟 নতুন অর্ডার - ${order.customerName} (৳${totalPrice})`,
       html: emailHtml
     });
-    console.log('Email notification sent successfully to hhasnayen@gmail.com');
+    console.log(`Email notification sent successfully to ${recipient}`);
   } catch (err) {
     console.error('Nodemailer Error: Failed to send email:', err);
   }

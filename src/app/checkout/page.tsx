@@ -5,7 +5,8 @@ import { useCart } from '@/context/cart-context';
 import { ShoppingBag, ChevronLeft, User, Phone, MapPin, Loader2, Search } from 'lucide-react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { toBanglaDigits, getSiteSettings } from '@/lib/utils';
+import { toBanglaDigits, getSiteSettings, BRAND_NAME, DEMO_CONTACT, STORAGE_KEYS } from '@/lib/utils';
+import BrandLogo from '@/components/BrandLogo';
 
 const DISTRICTS = [
   'ঢাকা',
@@ -126,7 +127,7 @@ export default function CheckoutPage() {
 
       // Save order to localStorage fallback for mock demo
       try {
-        const storedOrders = localStorage.getItem('protin_lovers_local_orders');
+        const storedOrders = localStorage.getItem(STORAGE_KEYS.localOrders);
         const list = storedOrders ? JSON.parse(storedOrders) : [];
         const newLocalOrder = {
           id: result.orderId,
@@ -143,7 +144,7 @@ export default function CheckoutPage() {
             price_at_order: item.price
           }))
         };
-        localStorage.setItem('protin_lovers_local_orders', JSON.stringify([newLocalOrder, ...list]));
+        localStorage.setItem(STORAGE_KEYS.localOrders, JSON.stringify([newLocalOrder, ...list]));
       } catch (e) {
         console.error('Failed to save order to localStorage:', e);
       }
@@ -164,9 +165,8 @@ export default function CheckoutPage() {
       {/* Header */}
       <header className="header">
         <div className="container flex-between">
-          <Link href="/" className="logo" style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-            <img src="/logo.png" alt="Protin Lovers Logo" style={{ height: '42px', width: 'auto', borderRadius: '4px', backgroundColor: 'white', padding: '2px' }} />
-            <span style={{ fontSize: '20px', fontWeight: 800 }}>প্রোটিন লাভার্স</span>
+          <Link href="/" className="logo">
+            <BrandLogo size={42} />
           </Link>
 
           <Link href="/" className="btn btn-secondary btn-sm" style={{ gap: '4px' }}>
@@ -212,7 +212,7 @@ export default function CheckoutPage() {
                     type="tel"
                     id="customer_phone"
                     className="form-control"
-                    placeholder="উদা: 01881305361"
+                    placeholder={`উদা: ${DEMO_CONTACT.phonePlaceholder}`}
                     style={{ paddingLeft: '40px' }}
                     value={customerPhone}
                     onChange={(e) => setCustomerPhone(e.target.value)}
@@ -338,7 +338,7 @@ export default function CheckoutPage() {
       {/* Footer */}
       <footer className="footer">
         <div className="container">
-          <p>© {new Date().getFullYear()} প্রোটিন লাভার্স - সকল স্বত্ব সংরক্ষিত।</p>
+          <p>© {new Date().getFullYear()} {BRAND_NAME} - সকল স্বত্ব সংরক্ষিত।</p>
         </div>
       </footer>
 

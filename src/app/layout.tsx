@@ -18,8 +18,11 @@ const hindSiliguri = Hind_Siliguri({
 });
 
 export const metadata: Metadata = {
-  title: "Protein Lovers BD | তাজা মাছের অনলাইন দোকান",
+  title: "Fisho | তাজা মাছের অনলাইন দোকান",
   description: "সেরা মানের তাজা মাছ সরাসরি আপনার ঠিকানায় দ্রুত ডেলিভারি!",
+  icons: {
+    icon: "/logo.svg",
+  },
   metadataBase: new URL("http://localhost:3000"), // Fallback base URL for metadata
 };
 

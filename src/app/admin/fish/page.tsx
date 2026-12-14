@@ -6,7 +6,8 @@ import { Plus, Edit, LogOut, CheckCircle, ShoppingBag, Eye, EyeOff, Trash } from
 import Link from 'next/link';
 import Image from 'next/image';
 import { useRouter } from 'next/navigation';
-import { toBanglaDigits } from '@/lib/utils';
+import { toBanglaDigits, BRAND_NAME, STORAGE_KEYS } from '@/lib/utils';
+import BrandLogo from '@/components/BrandLogo';
 
 interface FishItem {
   id: string;
@@ -83,7 +84,7 @@ export default function AdminFishPage() {
   async function fetchNewOrdersCount() {
     try {
       if (isMockMode) {
-        const stored = localStorage.getItem('protin_lovers_local_orders');
+        const stored = localStorage.getItem(STORAGE_KEYS.localOrders);
         if (stored) {
           const list = JSON.parse(stored);
           setNewOrdersCount(list.filter((o: any) => o.status === 'New').length);
@@ -108,11 +109,11 @@ export default function AdminFishPage() {
       const isMock = isMockMode;
 
       if (isMock) {
-        const stored = localStorage.getItem('protin_lovers_local_fish');
+        const stored = localStorage.getItem(STORAGE_KEYS.localFish);
         if (stored) {
           setFishList(JSON.parse(stored));
         } else {
-          localStorage.setItem('protin_lovers_local_fish', JSON.stringify(LOCAL_FALLBACK_PRODUCTS));
+          localStorage.setItem(STORAGE_KEYS.localFish, JSON.stringify(LOCAL_FALLBACK_PRODUCTS));
           setFishList(LOCAL_FALLBACK_PRODUCTS);
         }
         setLoading(false);
@@ -128,7 +129,7 @@ export default function AdminFishPage() {
       setFishList(data || []);
     } catch (err) {
       console.warn('Failed to fetch fish from database, using test fallback.', err);
-      const stored = localStorage.getItem('protin_lovers_local_fish');
+      const stored = localStorage.getItem(STORAGE_KEYS.localFish);
       setFishList(stored ? JSON.parse(stored) : LOCAL_FALLBACK_PRODUCTS);
     } finally {
       setLoading(false);
@@ -150,10 +151,10 @@ export default function AdminFishPage() {
 
     if (isMock) {
       try {
-        const stored = localStorage.getItem('protin_lovers_local_fish');
+        const stored = localStorage.getItem(STORAGE_KEYS.localFish);
         let list = stored ? JSON.parse(stored) : LOCAL_FALLBACK_PRODUCTS;
         list = list.map((f: any) => f.id === fishId ? { ...f, in_stock: newStatus } : f);
-        localStorage.setItem('protin_lovers_local_fish', JSON.stringify(list));
+        localStorage.setItem(STORAGE_KEYS.localFish, JSON.stringify(list));
       } catch (e) {
         console.error('Failed to update mock stock locally:', e);
       }
@@ -191,10 +192,10 @@ export default function AdminFishPage() {
 
     if (isMock) {
       try {
-        const stored = localStorage.getItem('protin_lovers_local_fish');
+        const stored = localStorage.getItem(STORAGE_KEYS.localFish);
         let list = stored ? JSON.parse(stored) : LOCAL_FALLBACK_PRODUCTS;
         list = list.filter((f: any) => f.id !== fishId);
-        localStorage.setItem('protin_lovers_local_fish', JSON.stringify(list));
+        localStorage.setItem(STORAGE_KEYS.localFish, JSON.stringify(list));
       } catch (e) {
         console.error('Failed to delete mock fish locally:', e);
       }
@@ -217,7 +218,7 @@ export default function AdminFishPage() {
 
   const handleSignOut = async () => {
     await supabase.auth.signOut();
-    localStorage.removeItem('protin_lovers_admin_session');
+    localStorage.removeItem(STORAGE_KEYS.adminSession);
     router.push('/admin/login');
   };
 
@@ -233,10 +234,8 @@ export default function AdminFishPage() {
       {/* Admin Navigation */}
       <header className="header">
         <div className="container flex-between">
-          <Link href="/" className="logo" style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-            <img src="/logo.png" alt="Protin Lovers Logo" style={{ height: '42px', width: 'auto', borderRadius: '4px', backgroundColor: 'white', padding: '2px' }} />
-            <span style={{ fontSize: '20px', fontWeight: 800 }}>প্রোটিন লাভার্স</span>
-            <span style={{ fontSize: '12px', verticalAlign: 'middle', backgroundColor: 'var(--primary-glow)', color: 'var(--primary-color)', padding: '2px 8px', borderRadius: '4px', marginLeft: '6px' }}>অ্যাডমিন</span>
+          <Link href="/" className="logo">
+            <BrandLogo size={42} showAdminBadge />
           </Link>
           
           <nav className="flex-center" style={{ gap: '20px' }}>
@@ -372,7 +371,7 @@ export default function AdminFishPage() {
       {/* Footer */}
       <footer className="footer">
         <div className="container">
-          <p>© {new Date().getFullYear()} প্রোটিন লাভার্স - সকল স্বত্ব সংরক্ষিত।</p>
+          <p>© {new Date().getFullYear()} {BRAND_NAME} - সকল স্বত্ব সংরক্ষিত।</p>
         </div>
       </footer>
 

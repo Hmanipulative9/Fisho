@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none">
+  <defs>
+    <linearGradient id="fishoBg" x1="0" y1="0" x2="120" y2="120" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0f172a" />
+      <stop offset="100%" stop-color="#062822" />
+    </linearGradient>
+    <linearGradient id="fishoBody" x1="20" y1="30" x2="96" y2="88" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#278550" />
+      <stop offset="55%" stop-color="#14b8a6" />
+      <stop offset="100%" stop-color="#bad33a" />
+    </linearGradient>
+  </defs>
+  <rect x="4" y="4" width="112" height="112" rx="28" fill="url(#fishoBg)" stroke="#278550" stroke-width="4" />
+  <path
+    d="M22 76C34 68 46 68 58 76C70 84 82 84 98 76"
+    stroke="#2dd4bf"
+    stroke-width="4"
+    stroke-linecap="round"
+    opacity="0.45"
+  />
+  <path
+    d="M26 56C34 40 52 30 72 34C82 36 90 42 96 52C90 62 82 68 72 70C52 74 34 64 26 56Z"
+    fill="url(#fishoBody)"
+  />
+  <path
+    d="M28 56L14 42C18 50 18 62 14 70L28 56Z"
+    fill="#bad33a"
+  />
+  <path
+    d="M54 35L62 23C68 25 71 30 71 35"
+    fill="#278550"
+  />
+  <circle cx="80" cy="49" r="4" fill="#060913" />
+  <circle cx="81.2" cy="47.8" r="1.4" fill="#ffffff" />
+  <path
+    d="M52 46C56 51 56 59 52 64"
+    stroke="#060913"
+    stroke-width="3"
+    stroke-linecap="round"
+    opacity="0.35"
+  />
+</svg>

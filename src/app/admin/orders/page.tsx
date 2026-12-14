@@ -5,7 +5,8 @@ import { supabase, isMockMode } from '@/lib/supabase';
 import { LogOut, CheckCircle, ChevronDown, ChevronUp, Phone, Clock, MapPin, User, ShoppingBag, Trash, Copy } from 'lucide-react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { toBanglaDigits } from '@/lib/utils';
+import { toBanglaDigits, BRAND_NAME, STORAGE_KEYS } from '@/lib/utils';
+import BrandLogo from '@/components/BrandLogo';
 
 interface OrderItem {
   id: string;
@@ -30,8 +31,8 @@ interface Order {
 const LOCAL_FALLBACK_ORDERS: Order[] = [
   {
     id: 'order-mock-1',
-    customer_name: 'সাকিব আল হাসান',
-    customer_phone: '01712345678',
+    customer_name: 'তানভীর আহমেদ (Demo)',
+    customer_phone: '01700000001',
     address: 'ঢাকা জেলা, মিরপুর এলাকা, হাউজিং রোড-৩, বাসা-১২',
     status: 'New',
     total_price: 1580,
@@ -57,8 +58,8 @@ const LOCAL_FALLBACK_ORDERS: Order[] = [
   },
   {
     id: 'order-mock-2',
-    customer_name: 'মাশরাফি বিন মর্তুজা',
-    customer_phone: '01811223344',
+    customer_name: 'রাফিয়া ইসলাম (Demo)',
+    customer_phone: '01700000002',
     address: 'চট্টগ্রাম জেলা, সদর (Sadar) এলাকা, জিইসি মোড়, বাসা-৪৮',
     status: 'Preparing',
     total_price: 1830,
@@ -85,7 +86,7 @@ export default function AdminOrdersPage() {
 
   useEffect(() => {
     // Auth route check
-    const session = localStorage.getItem('protin_lovers_admin_session');
+    const session = localStorage.getItem(STORAGE_KEYS.adminSession);
     if (!session) {
       router.push('/admin/login');
       return;
@@ -97,12 +98,12 @@ export default function AdminOrdersPage() {
   async function fetchOrders() {
     try {
       if (isMockMode) {
-        const stored = localStorage.getItem('protin_lovers_local_orders');
+        const stored = localStorage.getItem(STORAGE_KEYS.localOrders);
         if (stored) {
           setOrders(JSON.parse(stored));
         } else {
           // Seed initial fallback list for live demo
-          localStorage.setItem('protin_lovers_local_orders', JSON.stringify(LOCAL_FALLBACK_ORDERS));
+          localStorage.setItem(STORAGE_KEYS.localOrders, JSON.stringify(LOCAL_FALLBACK_ORDERS));
           setOrders(LOCAL_FALLBACK_ORDERS);
         }
         setLoading(false);
@@ -119,7 +120,7 @@ export default function AdminOrdersPage() {
       setOrders(data || []);
     } catch (err) {
       console.warn('Failed to fetch orders from database, using local storage/fallback.', err);
-      const stored = localStorage.getItem('protin_lovers_local_orders');
+      const stored = localStorage.getItem(STORAGE_KEYS.localOrders);
       setOrders(stored ? JSON.parse(stored) : LOCAL_FALLBACK_ORDERS);
     } finally {
       setLoading(false);
@@ -150,10 +151,10 @@ export default function AdminOrdersPage() {
 
     if (isMock) {
       try {
-        const stored = localStorage.getItem('protin_lovers_local_orders');
+        const stored = localStorage.getItem(STORAGE_KEYS.localOrders);
         let list = stored ? JSON.parse(stored) : LOCAL_FALLBACK_ORDERS;
         list = list.map((order: any) => order.id === orderId ? { ...order, status: newStatus } : order);
-        localStorage.setItem('protin_lovers_local_orders', JSON.stringify(list));
+        localStorage.setItem(STORAGE_KEYS.localOrders, JSON.stringify(list));
       } catch (e) {
         console.error('Failed to update mock order status:', e);
       }
@@ -187,10 +188,10 @@ export default function AdminOrdersPage() {
 
     if (isMock) {
       try {
-        const stored = localStorage.getItem('protin_lovers_local_orders');
+        const stored = localStorage.getItem(STORAGE_KEYS.localOrders);
         let list = stored ? JSON.parse(stored) : LOCAL_FALLBACK_ORDERS;
         list = list.filter((order: any) => order.id !== orderId);
-        localStorage.setItem('protin_lovers_local_orders', JSON.stringify(list));
+        localStorage.setItem(STORAGE_KEYS.localOrders, JSON.stringify(list));
       } catch (e) {
         console.error('Failed to delete mock order:', e);
       }
@@ -213,7 +214,7 @@ export default function AdminOrdersPage() {
 
   const handleSignOut = async () => {
     await supabase.auth.signOut();
-    localStorage.removeItem('protin_lovers_admin_session');
+    localStorage.removeItem(STORAGE_KEYS.adminSession);
     router.push('/admin/login');
   };
 
@@ -271,10 +272,8 @@ export default function AdminOrdersPage() {
       {/* Header */}
       <header className="header">
         <div className="container flex-between">
-          <Link href="/" className="logo" style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-            <img src="/logo.png" alt="Protin Lovers Logo" style={{ height: '42px', width: 'auto', borderRadius: '4px', backgroundColor: 'white', padding: '2px' }} />
-            <span style={{ fontSize: '20px', fontWeight: 800 }}>প্রোটিন লাভার্স</span>
-            <span style={{ fontSize: '12px', verticalAlign: 'middle', backgroundColor: 'var(--primary-glow)', color: 'var(--primary-color)', padding: '2px 8px', borderRadius: '4px', marginLeft: '6px' }}>অ্যাডমিন</span>
+          <Link href="/" className="logo">
+            <BrandLogo size={42} showAdminBadge />
           </Link>
           
           <nav className="flex-center" style={{ gap: '20px' }}>
@@ -503,7 +502,7 @@ export default function AdminOrdersPage() {
       {/* Footer */}
       <footer className="footer">
         <div className="container">
-          <p>© {new Date().getFullYear()} প্রোটিন লাভার্স - সকল স্বত্ব সংরক্ষিত।</p>
+          <p>© {new Date().getFullYear()} {BRAND_NAME} - সকল স্বত্ব সংরক্ষিত।</p>
         </div>
       </footer>
 

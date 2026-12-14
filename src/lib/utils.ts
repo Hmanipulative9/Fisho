@@ -16,6 +16,27 @@ export function toEnglishDigits(str: string | undefined | null): string {
   return str.replace(/[০-৯]/g, (digit) => banglaDigits.indexOf(digit).toString());
 }
 
+export const BRAND_NAME = 'Fisho';
+
+export const STORAGE_KEYS = {
+  siteSettings: 'fisho_site_settings',
+  cart: 'fisho_cart',
+  adminSession: 'fisho_admin_session',
+  localFish: 'fisho_local_fish',
+  localOrders: 'fisho_local_orders',
+} as const;
+
+export const DEMO_CONTACT = {
+  phoneDisplay: '+880 1700-000000',
+  phoneDisplayBn: '+৮৮০ ১৭০০-০০০০০০',
+  phonePlaceholder: '01700000000',
+  phoneHref: 'tel:+8801700000000',
+  emailAddress: 'contact@fisho.demo',
+  orderNotifyEmail: 'orders@fisho.demo',
+  facebookUrl: 'https://facebook.com/fisho.demo',
+  whatsappUrl: 'https://wa.me/8801700000000',
+} as const;
+
 export interface SiteSettings {
   facebookUrl: string;
   whatsappUrl: string;
@@ -28,9 +49,9 @@ export interface SiteSettings {
 }
 
 export const DEFAULT_SETTINGS: SiteSettings = {
-  facebookUrl: 'https://www.facebook.com/ProteiNLoversBd',
-  whatsappUrl: 'https://wa.me/+8801881305361',
-  emailAddress: 'hhasnayen@gmail.com',
+  facebookUrl: DEMO_CONTACT.facebookUrl,
+  whatsappUrl: DEMO_CONTACT.whatsappUrl,
+  emailAddress: DEMO_CONTACT.emailAddress,
   deliveryInside: 80,
   deliveryOutside: 130,
   maintenanceMode: false,
@@ -43,7 +64,7 @@ export function getSiteSettings(): SiteSettings {
     return DEFAULT_SETTINGS;
   }
   try {
-    const stored = localStorage.getItem('protin_lovers_site_settings');
+    const stored = localStorage.getItem(STORAGE_KEYS.siteSettings);
     if (stored) {
       return {
         ...DEFAULT_SETTINGS,
@@ -61,7 +82,7 @@ export function saveSiteSettings(settings: Partial<SiteSettings>): void {
   try {
     const current = getSiteSettings();
     const updated = { ...current, ...settings };
-    localStorage.setItem('protin_lovers_site_settings', JSON.stringify(updated));
+    localStorage.setItem(STORAGE_KEYS.siteSettings, JSON.stringify(updated));
   } catch (e) {
     console.error('Failed to save site settings:', e);
   }

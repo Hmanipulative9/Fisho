@@ -4,6 +4,7 @@ import React, { useEffect, useState } from 'react';
 import { usePathname, useRouter } from 'next/navigation';
 import { supabase } from '@/lib/supabase';
 import { Loader2 } from 'lucide-react';
+import { STORAGE_KEYS } from '@/lib/utils';
 
 export default function AdminLayout({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
@@ -20,7 +21,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
 
       // Check current session
       const { data: { session } } = await supabase.auth.getSession();
-      const mockSession = localStorage.getItem('protin_lovers_admin_session') === 'true';
+      const mockSession = localStorage.getItem(STORAGE_KEYS.adminSession) === 'true';
       if (!session && !mockSession) {
         setIsAuthenticated(false);
         router.push('/admin/login');
@@ -34,7 +35,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
 
     // Listen for state changes (e.g. sign out)
     const { data: { subscription } } = supabase.auth.onAuthStateChange((event, session) => {
-      const mockSession = localStorage.getItem('protin_lovers_admin_session') === 'true';
+      const mockSession = localStorage.getItem(STORAGE_KEYS.adminSession) === 'true';
       if (pathname !== '/admin/login' && !session && !mockSession) {
         setIsAuthenticated(false);
         router.push('/admin/login');

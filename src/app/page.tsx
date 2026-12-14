@@ -7,7 +7,8 @@ import { ShoppingCart, Search, Sparkles, ShoppingBag, Plus, Minus, Trash2, Credi
 import Link from 'next/link';
 import Image from 'next/image';
 import { useRouter } from 'next/navigation';
-import { toBanglaDigits, getSiteSettings, SiteSettings, DEFAULT_SETTINGS } from '@/lib/utils';
+import { toBanglaDigits, getSiteSettings, SiteSettings, DEFAULT_SETTINGS, BRAND_NAME, DEMO_CONTACT, STORAGE_KEYS } from '@/lib/utils';
+import BrandLogo from '@/components/BrandLogo';
 
 interface FishItem {
   id: string;
@@ -114,7 +115,7 @@ export default function HomePage() {
         const isMock = isMockMode;
 
         if (isMock) {
-          const stored = localStorage.getItem('protin_lovers_local_fish');
+          const stored = localStorage.getItem(STORAGE_KEYS.localFish);
           const list = stored ? JSON.parse(stored) : LOCAL_FALLBACK_PRODUCTS;
           // Storefront homepage should only show available stock items
           setFishList(list.filter((f: any) => f.in_stock));
@@ -132,7 +133,7 @@ export default function HomePage() {
         setFishList(data || []);
       } catch (err) {
         console.warn('Supabase not fully configured or error, falling back to mock products.', err);
-        const stored = localStorage.getItem('protin_lovers_local_fish');
+        const stored = localStorage.getItem(STORAGE_KEYS.localFish);
         const list = stored ? JSON.parse(stored) : LOCAL_FALLBACK_PRODUCTS;
         setFishList(list.filter((f: any) => f.in_stock));
       } finally {
@@ -191,9 +192,8 @@ export default function HomePage() {
       {/* Header */}
       <header className="header">
         <div className="container flex-between">
-          <Link href="/" className="logo" style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-            <img src="/logo.png" alt="Protin Lovers Logo" style={{ height: '42px', width: 'auto', borderRadius: '4px', backgroundColor: 'white', padding: '2px' }} />
-            <span style={{ fontSize: '20px', fontWeight: 800 }}>প্রোটিন লাভার্স</span>
+          <Link href="/" className="logo">
+            <BrandLogo size={42} />
           </Link>
 
           <div className="flex-center" style={{ gap: '12px' }}>
@@ -243,10 +243,10 @@ export default function HomePage() {
                 আমাদের ওয়েবসাইটটি আপগ্রেড করার কাজ চলছে। আমরা সাময়িকভাবে বন্ধ আছি।
               </p>
               <p style={{ color: 'var(--text-muted)', fontSize: '14px', marginBottom: '24px' }}>
-                অতি শীঘ্রই আমরা আরও নতুন ফিচার নিয়ে ফিরে আসছি। যেকোনো প্রয়োজনে কল করুন: <strong>+৮৮০১8৮১৩০৫৩৬১</strong>
+                অতি শীঘ্রই আমরা আরও নতুন ফিচার নিয়ে ফিরে আসছি। যেকোনো প্রয়োজনে কল করুন: <strong>{DEMO_CONTACT.phoneDisplayBn}</strong>
               </p>
               <div style={{ borderTop: '1px solid var(--border-color)', paddingTop: '20px', fontSize: '13px', color: 'var(--text-muted)' }}>
-                ধৈর্য রাখার জন্য আপনাকে অসংখ্য ধন্যবাদ। - <strong>প্রোটিন লাভার্স টিম</strong>
+                ধৈর্য রাখার জন্য আপনাকে অসংখ্য ধন্যবাদ। - <strong>{BRAND_NAME} টিম</strong>
               </div>
             </div>
           </div>
@@ -330,7 +330,7 @@ export default function HomePage() {
                       </div>
                       <div style={{ fontSize: '11px', color: 'var(--text-muted)', display: 'flex', alignItems: 'center', gap: '4px', justifyContent: 'center', marginTop: '6px' }}>
                         <span>📞</span>
-                        <span>অর্ডার করতে সমস্যা হলে কল করুন: <a href="tel:+8801881305361" style={{ color: 'var(--primary-color)', fontWeight: 600, textDecoration: 'underline' }} onClick={(e) => e.stopPropagation()}>+8801881305361</a></span>
+                        <span>অর্ডার করতে সমস্যা হলে কল করুন: <a href={DEMO_CONTACT.phoneHref} style={{ color: 'var(--primary-color)', fontWeight: 600, textDecoration: 'underline' }} onClick={(e) => e.stopPropagation()}>{DEMO_CONTACT.phoneDisplay}</a></span>
                       </div>
                     </div>
 
@@ -490,9 +490,8 @@ export default function HomePage() {
         <div className="container" style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '20px', textAlign: 'center' }}>
 
           {/* Logo in footer */}
-          <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-            <img src="/logo.png" alt="Protin Lovers Logo" style={{ height: '40px', width: 'auto', borderRadius: '4px', backgroundColor: 'white', padding: '2px' }} />
-            <span style={{ fontSize: '18px', fontWeight: 800, color: 'var(--text-white)' }}>প্রোটিন লাভার্স</span>
+          <div>
+            <BrandLogo size={40} />
           </div>
 
 
@@ -516,7 +515,7 @@ export default function HomePage() {
           </div>
 
           <p style={{ fontSize: '13px', color: 'var(--text-muted)', marginTop: '20px', borderTop: '1px solid rgba(255,255,255,0.05)', paddingTop: '20px', width: '100%' }}>
-            © {new Date().getFullYear()} প্রোটিন লাভার্স - সকল স্বত্ব সংরক্ষিত।
+            © {new Date().getFullYear()} {BRAND_NAME} - সকল স্বত্ব সংরক্ষিত।
           </p>
         </div>
       </footer>

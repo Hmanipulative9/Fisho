@@ -5,7 +5,8 @@ import { useRouter } from 'next/navigation';
 import { supabase } from '@/lib/supabase';
 import { Lock, Mail, Loader2, Sparkles } from 'lucide-react';
 import Link from 'next/link';
-import { getSiteSettings } from '@/lib/utils';
+import { getSiteSettings, BRAND_NAME, STORAGE_KEYS } from '@/lib/utils';
+import BrandLogo from '@/components/BrandLogo';
 
 export default function AdminLoginPage() {
   const [email, setEmail] = useState('');
@@ -18,7 +19,7 @@ export default function AdminLoginPage() {
   useEffect(() => {
     async function checkCurrentSession() {
       const { data: { session } } = await supabase.auth.getSession();
-      const mockSession = localStorage.getItem('protin_lovers_admin_session') === 'true';
+      const mockSession = localStorage.getItem(STORAGE_KEYS.adminSession) === 'true';
       if (session || mockSession) {
         router.push('/admin/fish');
       }
@@ -34,7 +35,7 @@ export default function AdminLoginPage() {
     // Mock Login support for easy demoing/testing
     const settings = getSiteSettings();
     if (settings.adminEmail && settings.adminPassword && email === settings.adminEmail && password === settings.adminPassword) {
-      localStorage.setItem('protin_lovers_admin_session', 'true');
+      localStorage.setItem(STORAGE_KEYS.adminSession, 'true');
       router.push('/admin/fish');
       return;
     }
@@ -68,7 +69,7 @@ export default function AdminLoginPage() {
       <header className="header">
         <div className="container flex-between">
           <Link href="/" className="logo">
-            <span>প্রোটিন লাভার্স</span>
+            <BrandLogo size={42} />
           </Link>
           <Link href="/" className="btn btn-secondary btn-sm">
             হোমপেজে যান
@@ -110,7 +111,7 @@ export default function AdminLoginPage() {
                   type="email"
                   id="email"
                   className="form-control"
-                  placeholder="owner@protinlovers.com"
+                  placeholder="owner@fisho.demo"
                   style={{ paddingLeft: '40px' }}
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
@@ -159,7 +160,7 @@ export default function AdminLoginPage() {
       {/* Footer */}
       <footer className="footer">
         <div className="container">
-          <p>© {new Date().getFullYear()} প্রোটিন লাভার্স - সকল স্বত্ব সংরক্ষিত।</p>
+          <p>© {new Date().getFullYear()} {BRAND_NAME} - সকল স্বত্ব সংরক্ষিত।</p>
         </div>
       </footer>
 
