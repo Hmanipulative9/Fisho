@@ -2,7 +2,7 @@
 
 An AI-assisted full-stack seafood e-commerce web application built with **Next.js 16 (App Router)**, **TypeScript**, **Supabase**, and **Nodemailer**.
 
-**Live Demo:** [protein-lovers.vercel.app](https://protein-lovers.vercel.app)
+**Live Demo:** [fisho-bd.vercel.app](https://fisho-bd.vercel.app)
 
 ---
 
